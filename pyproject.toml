@@ -1,0 +1,40 @@
+[project]
+name = "parse-js"
+version = "0.1.0"
+description = "Typed JavaScript source analysis in pure Python"
+readme = "README.md"
+license = "MIT AND Unicode-3.0"
+license-files = ["LICENSE", "LICENSE-UNICODE"]
+authors = [{ name = "ellainng", email = "299958882+ellainng@users.noreply.github.com" }]
+requires-python = ">=3.12"
+dependencies = []
+keywords = ["javascript", "ecmascript", "parser", "ast", "estree", "tokenizer"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/wispsy/parse-js"
+Issues = "https://github.com/wispsy/parse-js/issues"
+
+[dependency-groups]
+quality = ["peaches==0.6.0"]
+
+[build-system]
+requires = ["evok-build>=0.1.0,<0.2"]
+build-backend = "evok_build.backend"
+
+[tool.evok-build]
+source-include = ["tests/**", "docs/**", "scripts/**"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
