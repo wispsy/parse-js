@@ -1,0 +1,15 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH'
+    - when: never
+"CI 🍑":
+  image: python:3.14
+  when: manual
+  allow_failure: false
+  script:
+    - python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
+    - python -m pip install --no-build-isolation --no-deps .
+    - peaches lint src --target-version 3.12
+    - peaches test tests --backend unittest
+    - ev build --backend declared --dist dist .
+    - python scripts/qualify.py dist

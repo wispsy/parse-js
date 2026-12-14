@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 import tomllib
+import venv
 from argparse import ArgumentParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -48,16 +49,12 @@ def main() -> None:
         with TemporaryDirectory() as temporary:
             outside = Path(temporary)
             environment = outside / "env"
-            subprocess.run(
-                ["uv", "venv", str(environment), "--python", sys.executable],
-                check=True,
-                cwd=outside,
-            )
+            venv.EnvBuilder(with_pip=True).create(environment)
             python = environment / (
                 "Scripts/python.exe" if sys.platform == "win32" else "bin/python"
             )
             subprocess.run(
-                ["uv", "pip", "install", "--python", str(python), str(artifact)],
+                [str(python), "-m", "pip", "install", "--no-deps", str(artifact)],
                 check=True,
                 cwd=outside,
             )
@@ -71,7 +68,7 @@ def main() -> None:
                 check=True,
                 cwd=outside,
             )
-            subprocess.run(["uv", "pip", "check", "--python", str(python)], check=True, cwd=outside)
+            subprocess.run([str(python), "-m", "pip", "check"], check=True, cwd=outside)
         records.append(
             {"file": artifact.name, "sha256": hashlib.sha256(artifact.read_bytes()).hexdigest()}
         )

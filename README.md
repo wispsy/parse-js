@@ -1,4 +1,17 @@
-# parse-js
+<table>
+  <tr>
+    <td valign="middle">
+      <img src="docs/assets/parse-js-avatar.png" width="75" alt="parse-js mark" />
+    </td>
+    <td valign="middle">
+      <h1>parse-js</h1>
+      <a href="docs/releasing.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
+      <a href="https://pypi.org/project/parse-js/"><img src="https://img.shields.io/pypi/v/parse-js" alt="PyPI version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.12%2B-blue" alt="Python 3.12+" /></a>
+    </td>
+  </tr>
+</table>
+
 
 A pure-Python JavaScript parser with a typed, immutable syntax tree, structured
 diagnostics and source-aware tokens. It runs on Python 3.12 or later and has no
@@ -8,9 +21,11 @@ The language target is [ECMA-262, 17th edition (ECMAScript 2026)](https://262.ec
 See [compatibility and benchmarks](docs/compatibility.md) for measured scope
 and known gaps.
 
-## Quick start
+## Quickstart
 
-Install the package from a checkout with `python -m pip install .`.
+Install with `python -m pip install parse-js`. In a compatible
+[evok](https://github.com/wispsy/evok) project, run `ev add parse-js` followed by
+`ev install`.
 
 ```python
 from parse_js import find_all, parse, parse_expression, tokenize, to_estree
@@ -43,6 +58,8 @@ See [architecture and API contracts](docs/architecture.md) and
 
 ```sh
 PYTHONPATH=src python -m unittest discover -s tests
-uv run --group quality peaches lint src --target-version 3.12
-uv run --group quality peaches test tests --backend unittest
+python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
+python -m pip install --no-build-isolation --no-deps .
+peaches lint src --target-version 3.12
+peaches test tests --backend unittest
 ```
