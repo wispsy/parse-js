@@ -2,7 +2,7 @@
 name = "parse-js"
 version = "0.1.0"
 description = "Typed JavaScript source analysis in pure Python"
-readme = "README.md"
+readme = "README-pypi.md"
 license = "MIT AND Unicode-3.0"
 license-files = ["LICENSE", "LICENSE-UNICODE"]
 authors = [{ name = "ellainng", email = "299958882+ellainng@users.noreply.github.com" }]
@@ -25,16 +25,9 @@ classifiers = [
 Repository = "https://github.com/wispsy/parse-js"
 Issues = "https://github.com/wispsy/parse-js/issues"
 
-[dependency-groups]
-quality = ["peaches==0.6.0"]
-
 [build-system]
-requires = ["evok-build>=0.1.0,<0.2"]
+requires = ["evok-build==0.1.1"]
 build-backend = "evok_build.backend"
 
 [tool.evok-build]
 source-include = ["tests/**", "docs/**", "scripts/**"]
-
-[tool.ruff]
-line-length = 100
-target-version = "py312"

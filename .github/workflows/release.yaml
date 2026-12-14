@@ -1,32 +1,38 @@
 name: Release package
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Upload qualified artifacts
+        type: boolean
+        default: false
+        required: true
 permissions:
   contents: read
 concurrency:
-  group: pypi-${{ github.event.release.tag_name }}
+  group: pypi-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
   build:
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
           persist-credentials: false
       - run: git merge-base --is-ancestor HEAD origin/main
-      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          version: '0.13.9'
           python-version: '3.14'
-      - run: uv build --out-dir dist
+      - run: python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
+      - run: ev build --backend declared --dist dist .
       - name: Verify installed artifacts
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: uv run --no-project --python 3.14 python scripts/qualify.py dist --tag "$RELEASE_TAG" --receipt release-artifacts.json
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python scripts/qualify.py dist --tag "$RELEASE_TAG" --receipt release-artifacts.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: release-distributions
@@ -38,6 +44,7 @@ jobs:
           path: release-artifacts.json
           if-no-files-found: error
   publish:
+    if: inputs.publish && github.ref_type == 'tag'
     needs: build
     runs-on: ubuntu-latest
     environment:
