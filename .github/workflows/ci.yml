@@ -1,6 +1,11 @@
 name: CI 🍑
 on:
-  workflow_dispatch:
+  workflow_dispatch: {}
+  pull_request:
+    paths: [pyproject.toml, .ci/bootstrap.txt, .github/workflows/ci.yml]
+  push:
+    branches: [main]
+    paths: [pyproject.toml, .ci/bootstrap.txt, .github/workflows/ci.yml]
 permissions:
   contents: read
 concurrency:
