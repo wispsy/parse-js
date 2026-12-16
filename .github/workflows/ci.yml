@@ -1,6 +1,11 @@
 name: CI 🍑
 on:
-  workflow_dispatch:
+  workflow_dispatch: {}
+  pull_request:
+    paths: [pyproject.toml, .ci/bootstrap.txt, .github/workflows/ci.yml]
+  push:
+    branches: [main]
+    paths: [pyproject.toml, .ci/bootstrap.txt, .github/workflows/ci.yml]
 permissions:
   contents: read
 concurrency:
@@ -25,7 +30,8 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
+      - run: |
+          python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
       - run: ev build --backend declared --dist dist .
       - run: python scripts/qualify.py dist
 
@@ -39,7 +45,8 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.14'
-      - run: python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
+      - run: |
+          python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
       - run: python -m pip install --no-build-isolation --no-deps .
       - run: peaches lint src --target-version 3.12
       - run: peaches test tests --backend unittest
