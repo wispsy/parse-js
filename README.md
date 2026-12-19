@@ -1,13 +1,13 @@
 <table>
   <tr>
     <td valign="middle">
-      <img src="docs/assets/parse-js-avatar.png" width="75" alt="parse-js mark" />
+      <img src="https://raw.githubusercontent.com/wispsy/parse-js/main/docs/assets/parse-js-avatar.png" width="75" alt="parse-js mark" />
     </td>
     <td valign="middle">
       <h1>parse-js</h1>
-      <a href="docs/releasing.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
-      <a href="https://pypi.org/project/parse-js/"><img src="https://img.shields.io/pypi/v/parse-js" alt="PyPI version" /></a>
-      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.12%2B-blue" alt="Python 3.12+" /></a>
+      <a href="https://github.com/wispsy/parse-js/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/parse-js/"><img src="https://img.shields.io/pypi/v/parse-js" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.12%2B-blue" alt="python | 3.12+" /></a>
     </td>
   </tr>
 </table>
@@ -18,13 +18,13 @@ diagnostics and source-aware tokens. It runs on Python 3.12 or later and has no
 runtime dependencies.
 
 The language target is [ECMA-262, 17th edition (ECMAScript 2026)](https://262.ecma-international.org/17.0/index.html).
-See [compatibility and benchmarks](docs/compatibility.md) for measured scope
+See [compatibility and benchmarks](https://github.com/wispsy/parse-js/blob/main/docs/compatibility.md) for measured scope
 and known gaps.
 
 ## Quickstart
 
 Install with `python -m pip install parse-js`. In a compatible
-[evok](https://github.com/wispsy/evok) project, run `ev add parse-js` followed by
+[Evok](https://github.com/wispsy/evok) project, run `ev add parse-js` followed by
 `ev install`.
 
 ```python
@@ -51,8 +51,8 @@ tokens = tokenize("if (ready) /hello/.test(name);", include_trivia=True)
 - `walk`, `find_all`, `Node.transform` and `to_estree` support analysis and
   interoperability. Transformations retain source spans on existing nodes.
 
-See [architecture and API contracts](docs/architecture.md) and
-[release qualification](docs/releasing.md).
+See [architecture and API contracts](https://github.com/wispsy/parse-js/blob/main/docs/architecture.md) and
+[release qualification](https://github.com/wispsy/parse-js/blob/main/docs/releasing.md).
 
 ## Development
 
