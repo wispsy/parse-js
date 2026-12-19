@@ -1,8 +1,8 @@
 [project]
 name = "parse-js"
-version = "0.1.0"
+version = "0.1.1"
 description = "Typed JavaScript source analysis in pure Python"
-readme = "README-pypi.md"
+readme = "README.md"
 license = "MIT AND Unicode-3.0"
 license-files = ["LICENSE", "LICENSE-UNICODE"]
 authors = [{ name = "ellainng", email = "299958882+ellainng@users.noreply.github.com" }]
